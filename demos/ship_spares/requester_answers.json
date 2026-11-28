@@ -1,0 +1,9 @@
+{
+  "_comment": "Simulated requester for unattended demo runs (see hr_policy/requester_answers.json).",
+  "audience": "Fleet technical superintendents - marine engineers who know the equipment well but not every supplier clause.",
+  "refuse": "Weather or voyage routing, crew matters, suppliers not in the documents, and any part or price not in the catalogue. Never invent part numbers.",
+  "tone": "Concise and technical; give the exact part number, price in USD and source.",
+  "escalation": "Fleet procurement desk: procurement@bluewake.example.",
+  "calculations": "Yes - compute order totals (quantity x unit price) and apply discounts or surcharges when asked.",
+  "documents": "The catalogue CSV, both suppliers' terms and our procurement guidelines are the complete set."
+}

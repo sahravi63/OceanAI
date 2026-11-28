@@ -1,0 +1,8 @@
+pydantic>=2.5
+pandas>=2.0
+pypdf>=4.0
+requests>=2.31
+reportlab>=4.0      # only for regenerating the synthetic demo PDFs
+streamlit>=1.36     # web UI (optional for the CLI)
+python-docx>=1.1    # optional: .docx documents
+pytest>=8.0         # tests

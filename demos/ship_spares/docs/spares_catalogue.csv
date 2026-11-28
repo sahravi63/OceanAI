@@ -1,0 +1,35 @@
+part_no,description,equipment,maker,supplier,unit_price_usd,min_order_qty,lead_time_days,stock_qty,hazmat,critical_spare
+ME-0111,Fuel injection valve nozzle,Main Engine,MAN B&W,Oceanic Marine Supply,952.27,1,35,0,Y,Y
+ME-0128,Fuel injection valve nozzle,Main Engine,MAN B&W,Harbourline Parts,699.91,1,28,8,Y,Y
+ME-0139,Exhaust valve spindle,Main Engine,MAN B&W,Oceanic Marine Supply,4790.24,1,42,12,N,Y
+ME-0151,Exhaust valve spindle,Main Engine,MAN B&W,Harbourline Parts,3484.57,1,7,0,N,Y
+ME-0161,Cylinder liner O-ring kit,Main Engine,MAN B&W,Harbourline Parts,132.12,6,10,5,N,N
+ME-0178,Starting air valve,Main Engine,MAN B&W,Oceanic Marine Supply,1999.29,1,21,20,N,Y
+ME-0192,Starting air valve,Main Engine,MAN B&W,Harbourline Parts,1838.19,1,28,20,N,Y
+AE-0209,Turbocharger cartridge,Auxiliary Engine,Yanmar,Harbourline Parts,9742.06,1,35,3,N,Y
+AE-0217,Lube oil filter element,Auxiliary Engine,Yanmar,Harbourline Parts,56.13,1,10,20,Y,N
+AE-0221,Fuel pump plunger and barrel,Auxiliary Engine,Yanmar,Oceanic Marine Supply,930.57,1,42,12,N,N
+AE-0232,Fuel pump plunger and barrel,Auxiliary Engine,Yanmar,Harbourline Parts,752.19,1,21,12,N,N
+AE-0247,Thermostat element,Auxiliary Engine,Yanmar,Oceanic Marine Supply,97.92,1,5,0,N,N
+AE-0258,Thermostat element,Auxiliary Engine,Yanmar,Harbourline Parts,183.20,1,10,12,N,N
+FOP-0274,Bowl gasket set,Fuel Oil Purifier,Alfa Laval,Harbourline Parts,365.14,6,35,12,N,N
+FOP-0288,Paring disc,Fuel Oil Purifier,Alfa Laval,Oceanic Marine Supply,1540.04,1,28,3,N,N
+FOP-0301,Paring disc,Fuel Oil Purifier,Alfa Laval,Harbourline Parts,1486.59,1,28,20,N,N
+FOP-0316,Vertical shaft bearing,Fuel Oil Purifier,Alfa Laval,Oceanic Marine Supply,551.87,1,21,2,N,N
+MAC-0328,Piston rings 1st stage,Main Air Compressor,Sperre,Oceanic Marine Supply,322.92,4,21,5,N,N
+MAC-0335,Piston rings 1st stage,Main Air Compressor,Sperre,Harbourline Parts,255.45,2,10,8,N,N
+MAC-0352,Unloader solenoid valve,Main Air Compressor,Sperre,Oceanic Marine Supply,301.77,1,14,12,N,N
+MAC-0356,Unloader solenoid valve,Main Air Compressor,Sperre,Harbourline Parts,412.42,6,42,20,N,N
+AB-0361,Burner nozzle,Auxiliary Boiler,Aalborg,Harbourline Parts,429.19,6,21,0,Y,N
+AB-0378,Flame scanner,Auxiliary Boiler,Aalborg,Oceanic Marine Supply,1313.63,1,7,2,N,Y
+AB-0387,Flame scanner,Auxiliary Boiler,Aalborg,Harbourline Parts,936.82,1,7,0,N,Y
+AB-0404,Water level gauge glass,Auxiliary Boiler,Aalborg,Harbourline Parts,118.02,4,5,2,N,N
+SG-0411,Rudder angle transmitter,Steering Gear,Rolls-Royce,Oceanic Marine Supply,2352.44,1,35,5,N,N
+FWG-0426,Plate heat exchanger gasket,Fresh Water Generator,Alfa Laval,Harbourline Parts,232.19,2,5,20,N,N
+FWG-0438,Ejector pump impeller,Fresh Water Generator,Alfa Laval,Harbourline Parts,958.42,1,28,3,N,N
+BP-0455,Mechanical seal,Ballast Pump,Shinko,Harbourline Parts,678.28,1,42,3,N,Y
+BP-0464,Impeller bronze,Ballast Pump,Shinko,Oceanic Marine Supply,2069.59,1,28,2,N,N
+BP-0468,Impeller bronze,Ballast Pump,Shinko,Harbourline Parts,1457.51,1,7,0,N,N
+OWS-0481,15 ppm bilge alarm sensor,Oily Water Separator,RWO,Oceanic Marine Supply,1305.13,1,42,0,N,Y
+OWS-0494,Coalescer filter cartridge,Oily Water Separator,RWO,Oceanic Marine Supply,282.88,1,3,12,Y,N
+OWS-0506,Coalescer filter cartridge,Oily Water Separator,RWO,Harbourline Parts,333.37,1,10,20,Y,N

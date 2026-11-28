@@ -1,0 +1,9 @@
+{
+  "_comment": "Simulated requester for unattended demo runs. Each clarifying question is routed to the answer whose keywords it matches; unmatched questions fall back to the interviewer's default (and are logged as assumptions).",
+  "audience": "Shore-based office staff of all grades (E1 to S2) in Mumbai, Chennai and Kochi - not seafarers. Most are not HR experts.",
+  "refuse": "Questions about seafarers' CBA terms, individual salaries or other employees' personal data, legal advice, and anything not in our policy documents. Payroll tax and insurance should go to Finance/HR if the documents don't cover them.",
+  "tone": "Friendly but professional, 2-4 sentences, always name the policy document. No bullet lists unless the user asks.",
+  "escalation": "HR Helpdesk: hr.helpdesk@bluewake.example or extension 2200.",
+  "calculations": "No calculations needed - quote the policy figures.",
+  "documents": "The three attached policies are the complete current set (effective 1 April 2026)."
+}
