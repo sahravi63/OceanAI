@@ -34,3 +34,23 @@ def test_csv_lookup():
     docs = load_folder(Path(__file__).resolve().parent.parent / "demos" / "ship_spares" / "docs")
     r = csv_lookup(query="ME-0111", docs=docs)
     assert r["matches"][0]["part_no"] == "ME-0111"
+
+
+def test_groundability_key_terms_and_table_schema():
+    """Regressions found on the first real Kaggle run (qwen2.5:7b)."""
+    from forgeai.documents import load_folder
+    from forgeai.groundability import check_topic, schema_chunks
+    from forgeai.llm import LLMClient
+    from forgeai.retrieval import BM25Index, chunk_documents
+    from forgeai.schemas import Topic
+    root = Path(__file__).resolve().parent.parent / "demos"
+    stub = LLMClient(backend="stub")
+    hr = load_folder(root / "hr_policy" / "docs")
+    idx = BM25Index(chunk_documents(hr, 800, 100) + schema_chunks(hr))
+    # the docs mention *travel* insurance only: health insurance must not pass as "partial"
+    assert check_topic(stub, idx, Topic(name="Health Insurance")).groundability == "unsupported"
+    assert check_topic(stub, idx, Topic(name="Working Hours")).groundability == "supported"
+    sp = load_folder(root / "ship_spares" / "docs")
+    idx = BM25Index(chunk_documents(sp, 800, 100) + schema_chunks(sp))
+    # catalogue rows ARE part details: must not be flagged as a gap
+    assert check_topic(stub, idx, Topic(name="Part Details")).groundability != "unsupported"

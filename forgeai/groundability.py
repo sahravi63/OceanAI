@@ -9,16 +9,38 @@ from __future__ import annotations
 
 from . import console, prompts
 from .llm import LLMClient
-from .retrieval import BM25Index
+from .retrieval import BM25Index, Chunk
 from .schemas import Requirements, Topic
 from .textutil import quote_in_text, tokens
 
 SUPPORTED_COV = 0.6
 PARTIAL_COV = 0.34
 
+# words that describe *kind* of question rather than its subject; they never decide groundability
+GENERIC = {"detail", "information", "info", "question", "rule", "polic", "policy", "general", "data", "overview",
+           "requirement", "guideline", "procedure", "process", "term", "condition", "faq", "help", "support", "query"}
+
+
+def key_terms(topic: Topic) -> list[str]:
+    toks = [t for t in tokens(topic.name) if t not in GENERIC and not t.isdigit()]
+    return toks or tokens(topic.name)
+
+
+def schema_chunks(docs) -> list[Chunk]:
+    """One passage per table describing its columns, so 'part details' can be grounded in the schema."""
+    out = []
+    for d in docs:
+        if getattr(d, "is_table", False):
+            df = d.table
+            example = "; ".join(f"{c}: {df.iloc[0][c]}" for c in df.columns) if len(df) else ""
+            text = (f"Table {d.name} with {len(df)} rows (records). Columns: {', '.join(df.columns)}. "
+                    f"Each row gives the details of one record. Example row: {example}")
+            out.append(Chunk(f"{d.doc_id}#schema", d.doc_id, d.name, text, section="table schema"))
+    return out
+
 
 def _name_coverage(index: BM25Index, topic: Topic) -> tuple[float, list]:
-    hits_name = index.search(topic.name, k=4)
+    hits_name = index.search(" ".join(key_terms(topic)), k=4)
     hits_desc = index.search(f"{topic.name} {topic.description}", k=4)
     best = max([h.coverage for h in hits_name] or [0.0])
     seen, merged = set(), []
@@ -64,6 +86,12 @@ def check_topic(llm: LLMClient, index: BM25Index, topic: Topic) -> Topic:
             verdict = downgraded
     elif not fb and verdict == "unsupported" and cov >= 0.85:
         verdict, note = "partial", f"LLM said unsupported but lexical coverage is {cov:.2f}; kept as partial for human review"
+    # a distinctive word of the topic that never occurs in the corpus means the subject itself is absent
+    # ("health insurance" when the documents only mention travel insurance), whatever the model quoted
+    missing = [t for t in key_terms(topic) if t not in index.idf]
+    if verdict != "unsupported" and missing:
+        note = f"key term(s) {missing} never appear in the documents -> unsupported (was {verdict}: {note[:120]})"
+        verdict = "unsupported"
     topic.groundability = verdict
     topic.note = note
     return topic

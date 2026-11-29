@@ -14,7 +14,7 @@ from .critic import Critic
 from .documents import inventory, load_folder
 from .evalgen import EvalGenerator, save_cases
 from .generator import PROMPT_STYLES, generate_definition
-from .groundability import run_guard
+from .groundability import run_guard, schema_chunks
 from .intake import build_requirements, collect_answers, generate_questions, requirements_markdown
 from .judge import Judge
 from .llm import LLMClient
@@ -95,7 +95,7 @@ def build(brief: str, docs_dir: str | Path, out_dir: str | Path, *, mode: str = 
     req, _ = build_requirements(llm, brief, docs, clar)
 
     # 2. groundability guard (uses a neutral index, independent of the agent's later retrieval config)
-    guard_index = BM25Index(chunk_documents(docs, 800, 100))
+    guard_index = BM25Index(chunk_documents(docs, 800, 100) + schema_chunks(docs))
     req = run_guard(llm, guard_index, req)
     write_json(out / "requirements.json", req.model_dump())
     (out / "requirements.md").write_text(requirements_markdown(req), encoding="utf-8")

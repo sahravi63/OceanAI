@@ -14,7 +14,7 @@ from . import console
 from .documents import load_folder
 from .evalgen import load_cases
 from .generator import generate_definition
-from .groundability import run_guard
+from .groundability import run_guard, schema_chunks
 from .judge import Judge
 from .llm import LLMClient
 from .optimizer import run_evals
@@ -48,7 +48,7 @@ def regress(old_run: str | Path, new_docs: str | Path, out_dir: str | Path, llm:
 
     # re-check groundability of ALL previously requested topics against the new documents
     req.must_answer_topics = [Topic(name=t.name, description=t.description) for t in req.must_answer_topics + req.unsupported_topics]
-    req = run_guard(llm, BM25Index(chunk_documents(docs, 800, 100)), req)
+    req = run_guard(llm, BM25Index(chunk_documents(docs, 800, 100) + schema_chunks(docs)), req)
 
     style = old_def.provenance.get("prompt_style", "strict")
     new_def = generate_definition(llm, req, docs, [style])[0][0]
