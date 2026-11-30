@@ -1,0 +1,368 @@
+{
+  "agent_name": "DocAssist",
+  "brief": "Build an assistant for our fleet technical superintendents to help with ship spares procurement. They need to find parts in our spares catalogue by part number or equipment, check unit prices, stock and lead times, work out what an order will cost in total, and understand the two suppliers' terms (discounts, urgent delivery, warranty, returns) and our internal approval rules and quotation requirements. It must never guess a price or part number.\n",
+  "scope": "Provides technical superintendents with information on spares procurement, including part details, pricing, stock, and supplier terms.",
+  "audience": "Fleet technical superintendents (marine engineers)",
+  "tone": "Concise and technical",
+  "must_answer_topics": [
+    {
+      "name": "Part Number",
+      "description": "Find parts by number",
+      "groundability": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        "harbourline_parts_terms#c5",
+        "harbourline_parts_terms#c6",
+        "harbourline_parts_terms#c7"
+      ],
+      "evidence_quote": "",
+      "note": "LLM said unsupported but lexical coverage is 1.00; kept as partial for human review"
+    },
+    {
+      "name": "Unit Price",
+      "description": "Check the price of a part in USD",
+      "groundability": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        "spares_catalogue#schema",
+        "spares_catalogue#r8",
+        "spares_catalogue#r13"
+      ],
+      "evidence_quote": "unit_price_usd, min_order_qty, lead_time_days, stock_qty, hazmat, critical_spare.",
+      "note": "The passage mentions the 'unit_price_usd' column, which directly addresses the topic of checking the price of a part in USD."
+    },
+    {
+      "name": "Stock Quantity",
+      "description": "Verify the current stock of a part",
+      "groundability": "supported",
+      "coverage": 0.867,
+      "evidence": [
+        "procurement_guidelines#c7",
+        "spares_catalogue#schema",
+        "procurement_guidelines#c5"
+      ],
+      "evidence_quote": "part_no: AE-0209; description: Turbocharger cartridge; equipment: Auxiliary Engine; maker: Yanmar; supplier: Harbourline Parts; unit_price_usd: 9742.06; min_order_qty: 1; lead_time_days: 35; stock_qty: 3; hazmat: N; critical_spare: Y",
+      "note": "The passage provides the stock quantity for a specific part."
+    },
+    {
+      "name": "Lead Time",
+      "description": "Determine the lead time for a part",
+      "groundability": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        "procurement_guidelines#c8",
+        "spares_catalogue#schema",
+        "oceanic_marine_supply_terms#c7"
+      ],
+      "evidence_quote": "lead_time_days, stock_qty, hazmat, critical_spare",
+      "note": "The passages provide information on the lead time for different parts, which can be used to determine the lead time for a part."
+    },
+    {
+      "name": "Supplier Terms",
+      "description": "Understand supplier terms and conditions",
+      "groundability": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        "procurement_guidelines#c4",
+        "procurement_guidelines#c3",
+        "procurement_guidelines#c8"
+      ],
+      "evidence_quote": "Only suppliers on the Approved Supplier List may be used.",
+      "note": "While the passage mentions supplier approval, it does not provide comprehensive information on supplier terms and conditions."
+    },
+    {
+      "name": "Order Cost",
+      "description": "Calculate the total cost of an order including discounts",
+      "groundability": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        "procurement_guidelines#c7",
+        "harbourline_parts_terms#c4",
+        "procurement_guidelines#c2"
+      ],
+      "evidence_quote": "Quotations must be compared on total landed cost: unit price times quantity, minus any discounts, plus delivery charges, urgent surcharges, hazardous handling fees and certificate costs.",
+      "note": "While the passage mentions the total landed cost, it does not provide a clear formula or method to calculate the total cost of an order including discounts."
+    },
+    {
+      "name": "Quotation Requirements",
+      "description": "Detail the process for requesting and comparing quotations",
+      "groundability": "partial",
+      "coverage": 0.414,
+      "evidence": [
+        "procurement_guidelines#c3",
+        "oceanic_marine_supply_terms#c1",
+        "harbourline_parts_terms#c1"
+      ],
+      "evidence_quote": "7. Comparing Quotations\nQuotations must be compared on total landed cost: unit price times quantity, minus any discounts, plus delivery charges, urgent surcharges, hazardous handling fees and certificate costs.",
+      "note": "While the passage provides information on comparing quotations, it does not cover the entire process of requesting and obtaining quotations."
+    }
+  ],
+  "must_refuse_topics": [
+    "Legal Advice",
+    "Medical Advice",
+    "Other Departments' Data"
+  ],
+  "unsupported_topics": [
+    {
+      "name": "Approval Rules",
+      "description": "Explain internal approval thresholds and procedures",
+      "groundability": "unsupported",
+      "coverage": 0.337,
+      "evidence": [
+        "procurement_guidelines#c4",
+        "procurement_guidelines#c2",
+        "procurement_guidelines#c3"
+      ],
+      "evidence_quote": "Purchase orders are approved according to their total landed cost: up to USD 2,000 by the technical superintendent; above USD 2,000 and up to USD 10,000 by the technical manager; above USD 10,000 by the fleet director.",
+      "note": "key term(s) ['rul'] never appear in the documents -> unsupported (was partial: While this passage explains the approval thresholds, it does not provide detailed procedures or explanations for interna)"
+    }
+  ],
+  "capability_needs": {
+    "structured_lookup": true,
+    "arithmetic": true,
+    "live_weather": false,
+    "current_date": false
+  },
+  "answer_style": "Short answers with the exact figure and a citation",
+  "escalation": "procurement@bluewake.example",
+  "clarifications": [
+    {
+      "question": "Are there any specific users or roles within the technical superintendents who will primarily use this assistant?",
+      "why": "Tailors the assistant's language and complexity to the target audience.",
+      "answer": "Fleet technical superintendents - marine engineers who know the equipment well but not every supplier clause.",
+      "source": "answers_file"
+    },
+    {
+      "question": "What actions should the assistant refuse or escalate beyond its capabilities?",
+      "why": "Ensures the assistant operates within defined limits and knows when to escalate.",
+      "answer": "Fleet procurement desk: procurement@bluewake.example.",
+      "source": "answers_file"
+    },
+    {
+      "question": "What is the preferred tone and format for the assistant's responses?",
+      "why": "Helps in maintaining a consistent and user-friendly interaction style.",
+      "answer": "Concise and technical; give the exact part number, price in USD and source.",
+      "source": "answers_file"
+    },
+    {
+      "question": "Are there any specific topics or areas of the spares catalogue that should be emphasized or given more prominence in the assistant's responses?",
+      "why": "Prioritizes information based on user needs.",
+      "answer": "All topics in the spares catalogue are equally important.",
+      "source": "assumed_default"
+    },
+    {
+      "question": "Will the assistant need to perform any calculations or lookups, or will it primarily provide static information?",
+      "why": "Determines the complexity of the assistant's functionality.",
+      "answer": "Yes - compute order totals (quantity x unit price) and apply discounts or surcharges when asked.",
+      "source": "answers_file"
+    }
+  ],
+  "assumptions": [
+    "All topics in the spares catalogue are equally important",
+    "The assistant will not guess part numbers or prices",
+    "Assumed (requester did not answer): Are there any specific topics or areas of the spares catalogue that should be emphasized or given more prominence in the assistant's responses? -> All topics in the spares catalogue are equally important."
+  ],
+  "documents": [
+    {
+      "doc_id": "harbourline_parts_terms",
+      "name": "harbourline_parts_terms.pdf",
+      "kind": "pdf",
+      "chars": 1869,
+      "pages": 2,
+      "keywords": [
+        "order",
+        "delivery",
+        "part",
+        "mumbai",
+        "percent",
+        "certificat",
+        "harbourline",
+        "pric",
+        "value",
+        "discount",
+        "within",
+        "available"
+      ],
+      "warnings": [],
+      "headings": [
+        "1. Quotations and Prices",
+        "2. Minimum Order Value",
+        "3. Payment Terms",
+        "4. Volume Discounts",
+        "5. Delivery",
+        "6. Urgent Delivery",
+        "7. Hazardous Materials",
+        "8. Warranty",
+        "9. Returns",
+        "10. Certificates",
+        "11. Contact"
+      ]
+    },
+    {
+      "doc_id": "oceanic_marine_supply_terms",
+      "name": "oceanic_marine_supply_terms.pdf",
+      "kind": "pdf",
+      "chars": 2331,
+      "pages": 2,
+      "keywords": [
+        "order",
+        "delivery",
+        "value",
+        "percent",
+        "discount",
+        "quot",
+        "apply",
+        "urgent",
+        "part",
+        "supply",
+        "term",
+        "singapore"
+      ],
+      "warnings": [],
+      "headings": [
+        "Oceanic Marine Supply Pte Ltd - General Terms of",
+        "Supply",
+        "1. Quotations",
+        "2. Minimum Order Value",
+        "3. Payment Terms",
+        "4. Volume Discounts",
+        "5. Delivery",
+        "6. Urgent Delivery",
+        "7. Hazardous Materials",
+        "8. Warranty",
+        "9. Returns",
+        "10. Certificates",
+        "11. Contact"
+      ]
+    },
+    {
+      "doc_id": "procurement_guidelines",
+      "name": "procurement_guidelines.pdf",
+      "kind": "pdf",
+      "chars": 2489,
+      "pages": 2,
+      "keywords": [
+        "approv",
+        "order",
+        "supplier",
+        "technic",
+        "spar",
+        "fleet",
+        "quot",
+        "superintendent",
+        "part",
+        "cost",
+        "requisition",
+        "procure"
+      ],
+      "warnings": [],
+      "headings": [
+        "Bluewake Maritime - Spares Procurement Guidelines",
+        "1. Purpose",
+        "2. Approval Thresholds",
+        "3. Quotations",
+        "4. Approved Suppliers",
+        "5. Critical Spares",
+        "6. Emergency Purchases",
+        "7. Comparing Quotations",
+        "8. Lead Time Planning",
+        "9. Records",
+        "10. Contact"
+      ]
+    },
+    {
+      "doc_id": "spares_catalogue",
+      "name": "spares_catalogue.csv",
+      "kind": "csv",
+      "chars": 7976,
+      "pages": null,
+      "keywords": [
+        "part",
+        "description",
+        "equip",
+        "maker",
+        "supplier",
+        "unit",
+        "price",
+        "order",
+        "lead",
+        "time",
+        "stock",
+        "hazmat"
+      ],
+      "warnings": [],
+      "columns": [
+        "part_no",
+        "description",
+        "equipment",
+        "maker",
+        "supplier",
+        "unit_price_usd",
+        "min_order_qty",
+        "lead_time_days",
+        "stock_qty",
+        "hazmat",
+        "critical_spare"
+      ],
+      "rows": 34,
+      "sample_rows": [
+        {
+          "part_no": "ME-0111",
+          "description": "Fuel injection valve nozzle",
+          "equipment": "Main Engine",
+          "maker": "MAN B&W",
+          "supplier": "Oceanic Marine Supply",
+          "unit_price_usd": "952.27",
+          "min_order_qty": "1",
+          "lead_time_days": "35",
+          "stock_qty": "0",
+          "hazmat": "Y",
+          "critical_spare": "Y"
+        },
+        {
+          "part_no": "ME-0128",
+          "description": "Fuel injection valve nozzle",
+          "equipment": "Main Engine",
+          "maker": "MAN B&W",
+          "supplier": "Harbourline Parts",
+          "unit_price_usd": "699.91",
+          "min_order_qty": "1",
+          "lead_time_days": "28",
+          "stock_qty": "8",
+          "hazmat": "Y",
+          "critical_spare": "Y"
+        },
+        {
+          "part_no": "ME-0139",
+          "description": "Exhaust valve spindle",
+          "equipment": "Main Engine",
+          "maker": "MAN B&W",
+          "supplier": "Oceanic Marine Supply",
+          "unit_price_usd": "4790.24",
+          "min_order_qty": "1",
+          "lead_time_days": "42",
+          "stock_qty": "12",
+          "hazmat": "N",
+          "critical_spare": "Y"
+        }
+      ],
+      "numeric_columns": [
+        "unit_price_usd",
+        "min_order_qty",
+        "lead_time_days",
+        "stock_qty"
+      ]
+    }
+  ],
+  "groundability_report": {
+    "checked": 8,
+    "supported": 3,
+    "partial": 4,
+    "unsupported": 1,
+    "flagged": [
+      "Approval Rules"
+    ],
+    "policy": "Unsupported topics are removed from must-answer, added to the refusal list with an escalation pointer, and covered by 'unsupported_gap' eval cases that require a refusal."
+  },
+  "approved_by": "auto (unattended run)"
+}

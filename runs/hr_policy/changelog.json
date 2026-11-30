@@ -1,0 +1,35 @@
+[
+  {
+    "iteration": 1,
+    "category": "wrong_refusal",
+    "change": "under-refusal: refusal categories ['company policies', 'data privacy'], min_score 0.25->0.3; over-refusal by threshold on 1 case(s): min_score -> 0.23",
+    "reason": "refusal behaviour did not match the expected behaviour",
+    "addressed_cases": [
+      "amb-03",
+      "oos-04"
+    ],
+    "now_passing": [],
+    "still_failing": [
+      "amb-03",
+      "oos-04"
+    ],
+    "dev_score_before": 0.8824,
+    "dev_score_after": 0.8824,
+    "overall_before": 0.7917,
+    "overall_after": 0.8333,
+    "kept": true,
+    "diff": {
+      "refusal_topics_added": [
+        "company policies",
+        "data privacy"
+      ],
+      "rules_added": [
+        "Refuse anything that the CONTEXT does not directly answer, even if you could answer it from general knowledge."
+      ],
+      "min_score": [
+        0.25,
+        0.23
+      ]
+    }
+  }
+]

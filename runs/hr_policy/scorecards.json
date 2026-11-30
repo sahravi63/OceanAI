@@ -1,0 +1,100 @@
+[
+  {
+    "iteration": 0,
+    "kept": true,
+    "total": 24,
+    "passed": 19,
+    "pass_rate": 0.7917,
+    "dev_pass_rate": 0.8824,
+    "holdout_pass_rate": 0.5714,
+    "dev_n": 17,
+    "holdout_n": 7,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 0.5
+      },
+      "answerable": {
+        "n": 11,
+        "pass_rate": 0.9091
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "unsupported_gap": {
+        "n": 2,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.7778,
+    "refusal_accuracy": 0.8333,
+    "fact_recall": 0.7941,
+    "grounded_rate": 0.9375,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 1,
+      "hallucination": 1,
+      "wrong_refusal": 3
+    },
+    "contract_violations": 0,
+    "fallback_answers": 0,
+    "label": "iteration 0 (baseline)",
+    "seconds": 54.3,
+    "tokens": 18249,
+    "definition_version": 1
+  },
+  {
+    "iteration": 1,
+    "kept": true,
+    "total": 24,
+    "passed": 20,
+    "pass_rate": 0.8333,
+    "dev_pass_rate": 0.8824,
+    "holdout_pass_rate": 0.7143,
+    "dev_n": 17,
+    "holdout_n": 7,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "answerable": {
+        "n": 11,
+        "pass_rate": 0.9091
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "unsupported_gap": {
+        "n": 2,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.8333,
+    "refusal_accuracy": 0.8333,
+    "fact_recall": 0.8529,
+    "grounded_rate": 0.9412,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 1,
+      "hallucination": 1,
+      "wrong_refusal": 2
+    },
+    "contract_violations": 0,
+    "fallback_answers": 0,
+    "label": "iteration 1",
+    "seconds": 58.0,
+    "tokens": 19876,
+    "definition_version": 2
+  }
+]

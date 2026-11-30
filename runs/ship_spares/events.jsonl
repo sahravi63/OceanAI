@@ -1,0 +1,29 @@
+{"t": 1795937377.82, "stage": "setup", "msg": "generator ollama:qwen2.5:7b responded; judge ollama:llama3.1:8b"}
+{"t": 1795937377.95, "stage": "setup", "msg": "4 documents: harbourline_parts_terms.pdf, oceanic_marine_supply_terms.pdf, procurement_guidelines.pdf, spares_catalogue.csv"}
+{"t": 1795937389.91, "stage": "intake", "msg": "5 clarifying question(s)"}
+{"t": 1795937402.94, "stage": "intake", "msg": "requirements: 8 must-answer topics, 3 must-refuse"}
+{"t": 1795937404.99, "stage": "groundability", "msg": "partial     cov=1.00  Part Number"}
+{"t": 1795937408.11, "stage": "groundability", "msg": "supported   cov=1.00  Unit Price"}
+{"t": 1795937412.64, "stage": "groundability", "msg": "supported   cov=0.87  Stock Quantity"}
+{"t": 1795937415.44, "stage": "groundability", "msg": "supported   cov=1.00  Lead Time"}
+{"t": 1795937417.75, "stage": "groundability", "msg": "partial     cov=1.00  Supplier Terms"}
+{"t": 1795937421.26, "stage": "groundability", "msg": "partial     cov=1.00  Order Cost"}
+{"t": 1795937425.23, "stage": "groundability", "msg": "unsupported cov=0.34  Approval Rules"}
+{"t": 1795937428.82, "stage": "groundability", "msg": "partial     cov=0.41  Quotation Requirements"}
+{"t": 1795937428.82, "stage": "groundability", "msg": "\u26a0 FLAGGED 1 topic(s) the documents cannot support: Approval Rules"}
+{"t": 1795937436.86, "stage": "generator", "msg": "tools attached: ['csv_lookup', 'calculator']; rejected: ['weather', 'current_date']"}
+{"t": 1795937468.24, "stage": "generator", "msg": "3 candidate definition(s): ['strict', 'friendly', 'checklist']; chunk=500 top_k=5"}
+{"t": 1795937514.64, "stage": "evalgen", "msg": "24 cases: answerable=9, multi_doc=3, ambiguous=4, out_of_scope=4, unsupported_gap=1, tool=3 | discarded: {'rejected_multidoc': 1}"}
+{"t": 1795937517.11, "stage": "judge", "msg": "calibration agreement 1.0 {'gold_should_pass': '6/6', 'corrupted_figures_should_fail': '6/6', 'verbose_empty_should_fail': '6/6'}"}
+{"t": 1795937560.0, "stage": "eval", "msg": "tournament[strict]: pass 9/12 (75%) | dev 75% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 2, 'hallucination': 0, 'wrong_refusal': 1}"}
+{"t": 1795937600.11, "stage": "eval", "msg": "tournament[friendly]: pass 11/12 (92%) | dev 92% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 0, 'hallucination': 0, 'wrong_refusal': 1}"}
+{"t": 1795937642.29, "stage": "eval", "msg": "tournament[checklist]: pass 11/12 (92%) | dev 92% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 0, 'hallucination': 0, 'wrong_refusal': 1}"}
+{"t": 1795937642.29, "stage": "tournament", "msg": "winner: friendly | friendly=92%, checklist=92%, strict=75%"}
+{"t": 1795937713.08, "stage": "eval", "msg": "iteration 0 (baseline): pass 17/24 (71%) | dev 81% holdout 50% | failures {'retrieval_miss': 0, 'prompt_defect': 5, 'hallucination': 1, 'wrong_refusal': 1}"}
+{"t": 1795937795.02, "stage": "eval", "msg": "iteration 1: pass 19/24 (79%) | dev 88% holdout 62% | failures {'retrieval_miss': 0, 'prompt_defect': 4, 'hallucination': 1, 'wrong_refusal': 0}"}
+{"t": 1795937795.02, "stage": "optimizer", "msg": "iteration 1: kept (+6% dev); newly broken: none"}
+{"t": 1795937872.28, "stage": "eval", "msg": "iteration 2: pass 18/24 (75%) | dev 81% holdout 62% | failures {'retrieval_miss': 1, 'prompt_defect': 4, 'hallucination': 1, 'wrong_refusal': 0}"}
+{"t": 1795937872.28, "stage": "optimizer", "msg": "iteration 2: REVERTED (dev 88% -> 81%); next round only tries 'prompt_defect'"}
+{"t": 1795937948.42, "stage": "eval", "msg": "iteration 3: pass 19/24 (79%) | dev 88% holdout 62% | failures {'retrieval_miss': 0, 'prompt_defect': 4, 'hallucination': 1, 'wrong_refusal': 0}"}
+{"t": 1795937948.42, "stage": "optimizer", "msg": "iteration 3: kept (+0% dev); newly broken: none"}
+{"t": 1795937948.42, "stage": "done", "msg": "DocAssist: 79% overall, holdout 62% -> runs/ship_spares/report.md (570.8s, 199103 tokens)"}

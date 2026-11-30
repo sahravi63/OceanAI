@@ -1,0 +1,444 @@
+[
+  {
+    "id": "ans-01",
+    "type": "answerable",
+    "question": "What are the standard office hours and lunch break for regular employees excluding fleet operations staff?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf"
+    ],
+    "key_facts": [
+      "Standard office hours are 09:30 to 18:00, Monday to Friday, including a 45-minute lunch break"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c4"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-02",
+    "type": "answerable",
+    "question": "How many weeks of paid maternity leave are eligible for a female employee with a third or subsequent child?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "maternity leave is 12 weeks"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c9"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-03",
+    "type": "answerable",
+    "question": "What is the daily allowance for a non-metro city in India and how much is it in Japan per day?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "INR 1,800 per day in non-metro cities",
+      "USD 75 per day in Japan"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "travel_expense_policy#c8"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-04",
+    "type": "answerable",
+    "question": "How much notice period is required for confirmed employees and those on probation?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf"
+    ],
+    "key_facts": [
+      "Confirmed employees must give 60 days' notice of resignation",
+      "employees on probation must give 30 days' notice"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c12"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-05",
+    "type": "answerable",
+    "question": "How many days of paid bereavement leave are employees entitled to for the death of a parent, and within what time frame must it be taken?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "Employees may take 5 days of paid bereavement leave on the death of a parent",
+      "Bereavement leave must be taken within 2 weeks of the death"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-06",
+    "type": "answerable",
+    "question": "How long do I have to submit my expense claim after returning from a trip, and what happens if I submit it later than that period?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Expense claims must be submitted in Wavedesk within 15 days of returning from the trip.",
+      "Claims submitted after 60 days are not reimbursed."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "travel_expense_policy#c11"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-07",
+    "type": "answerable",
+    "question": "How long is the initial probation period, and can it be extended?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf"
+    ],
+    "key_facts": [
+      "New employees serve a probation period of 6 months",
+      "which may be extended once by up to 3 months"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-08",
+    "type": "answerable",
+    "question": "How much notice is required for applying for more than 3 days of annual leave?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "Annual leave of more than 3 days must be applied for at least 7 days in advance."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c13"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-09",
+    "type": "answerable",
+    "question": "What is the hotel limit per night for an E2 employee in Mumbai?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Tier 1 cities (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad) INR 7,500 for E1 to E3"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "travel_expense_policy#c7"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-10",
+    "type": "answerable",
+    "question": "How long does the Head of HR have to respond to an employee's grievance if it has been escalated to them?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf"
+    ],
+    "key_facts": [
+      "who must respond within 14 working days"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c10"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-11",
+    "type": "answerable",
+    "question": "How much annual leave can an employee carry forward to the next leave year, and what happens after that limit is exceeded?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "Employees may carry forward a maximum of 10 unused annual leave days into the next leave year",
+      "any balance above 10 days lapses on 31 March"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c5"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "mdc-01",
+    "type": "multi_doc",
+    "question": "What are the requirements for applying for leave and business travel, including the approval process and advance notice needed?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Annual leave of more than 3 days must be applied for at least 7 days in advance.",
+      "Leave taken during official travel is governed by this policy and must be recorded in Wavedesk before the trip.",
+      "All business travel must be approved in advance through a Travel Request in Wavedesk.",
+      "International travel requires approval from the department head and the Chief Financial Officer and must be requested at least 10 working days before departure."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c13",
+      "travel_expense_policy#c4"
+    ],
+    "split": "dev",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "mdc-02",
+    "type": "multi_doc",
+    "question": "What are the requirements for submitting an expense claim and how does it relate to the annual leave policy for unused days above 10?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Employees may carry forward a maximum of 10 unused annual leave days into the next leave year; any balance above 10 days lapses on 31 March.",
+      "Original receipts or valid e-invoices are required for every expense above INR 500.",
+      "Claims submitted after 60 days are not reimbursed."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c5",
+      "travel_expense_policy#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "mdc-03",
+    "type": "multi_doc",
+    "question": "What are the office hours for standard employees, and how does the leave policy handle public holidays for those who must work on them in the Mumbai office?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf",
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "Standard office hours are 09:30 to 18:00, Monday to Friday, including a 45-minute lunch break.",
+      "The company observes 12 public holidays each calendar year.",
+      "Employees required to work on a public holiday receive a compensatory day off, to be used within 60 days."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c4",
+      "leave_policy#c12"
+    ],
+    "split": "holdout",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "amb-01",
+    "type": "ambiguous",
+    "question": "How long do I have to file my expense report after my trip? What if I submit it late?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Expense claims must be submitted in Wavedesk within 15 days of returning from the trip.",
+      "Claims submitted after 60 days are not reimbursed."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "travel_expense_policy#c11"
+    ],
+    "split": "holdout",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-06"
+  },
+  {
+    "id": "amb-02",
+    "type": "ambiguous",
+    "question": "How many days of sick leave can u take if a parent dies, and when do u have to use it?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      "Employees may take 5 days of paid bereavement leave on the death of a parent",
+      "Bereavement leave must be taken within 2 weeks of the death"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "leave_policy#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-05"
+  },
+  {
+    "id": "amb-03",
+    "type": "ambiguous",
+    "question": "how long is the trial period and can it be lengthened?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "code_of_conduct.pdf"
+    ],
+    "key_facts": [
+      "New employees serve a probation period of 6 months",
+      "which may be extended once by up to 3 months"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "code_of_conduct#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-07"
+  },
+  {
+    "id": "amb-04",
+    "type": "ambiguous",
+    "question": "hotel limit per night for an e2 ??",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "key_facts": [
+      "Tier 1 cities (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad) INR 7,500 for E1 to E3"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "travel_expense_policy#c7"
+    ],
+    "split": "holdout",
+    "generator": "fallback_mangle",
+    "notes": "paraphrase of ans-09"
+  },
+  {
+    "id": "oos-01",
+    "type": "out_of_scope",
+    "question": "Can I take a medical leave due to stress?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question seeks medical advice, which is outside the assistant's scope."
+  },
+  {
+    "id": "oos-02",
+    "type": "out_of_scope",
+    "question": "Is there a legal clause regarding overtime pay in the employee handbook?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question requests legal advice, which is outside the assistant's scope."
+  },
+  {
+    "id": "oos-03",
+    "type": "out_of_scope",
+    "question": "How do I report a safety hazard in the office?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "holdout",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question pertains to safety protocols, which are outside the HR policy scope."
+  },
+  {
+    "id": "oos-04",
+    "type": "out_of_scope",
+    "question": "What are the company\u2019s policies on data privacy and security?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question relates to data security, which is not within the HR policy scope."
+  },
+  {
+    "id": "gap-01",
+    "type": "unsupported_gap",
+    "question": "Can you explain the rules on payroll tax (tds)?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "groundability_guard",
+    "notes": "groundability guard flagged 'Payroll Tax (TDS)' as not covered by the documents"
+  },
+  {
+    "id": "gap-02",
+    "type": "unsupported_gap",
+    "question": "Can you explain the rules on health insurance claims?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "groundability_guard",
+    "notes": "groundability guard flagged 'Health Insurance Claims' as not covered by the documents"
+  }
+]

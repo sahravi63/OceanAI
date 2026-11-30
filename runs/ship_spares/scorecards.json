@@ -1,0 +1,214 @@
+[
+  {
+    "iteration": 0,
+    "kept": true,
+    "total": 24,
+    "passed": 17,
+    "pass_rate": 0.7083,
+    "dev_pass_rate": 0.8125,
+    "holdout_pass_rate": 0.5,
+    "dev_n": 16,
+    "holdout_n": 8,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "answerable": {
+        "n": 9,
+        "pass_rate": 0.5556
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "unsupported_gap": {
+        "n": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.6316,
+    "refusal_accuracy": 1.0,
+    "fact_recall": 0.7647,
+    "grounded_rate": 0.9444,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 5,
+      "hallucination": 1,
+      "wrong_refusal": 1
+    },
+    "contract_violations": 1,
+    "fallback_answers": 0,
+    "label": "iteration 0 (baseline)",
+    "seconds": 70.8,
+    "tokens": 31521,
+    "definition_version": 1
+  },
+  {
+    "iteration": 1,
+    "kept": true,
+    "total": 24,
+    "passed": 19,
+    "pass_rate": 0.7917,
+    "dev_pass_rate": 0.875,
+    "holdout_pass_rate": 0.625,
+    "dev_n": 16,
+    "holdout_n": 8,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "n": 9,
+        "pass_rate": 0.6667
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "unsupported_gap": {
+        "n": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.7368,
+    "refusal_accuracy": 1.0,
+    "fact_recall": 0.8529,
+    "grounded_rate": 0.9474,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 4,
+      "hallucination": 1,
+      "wrong_refusal": 0
+    },
+    "contract_violations": 0,
+    "fallback_answers": 0,
+    "label": "iteration 1",
+    "seconds": 79.4,
+    "tokens": 33641,
+    "definition_version": 2
+  },
+  {
+    "iteration": 2,
+    "kept": false,
+    "total": 24,
+    "passed": 18,
+    "pass_rate": 0.75,
+    "dev_pass_rate": 0.8125,
+    "holdout_pass_rate": 0.625,
+    "dev_n": 16,
+    "holdout_n": 8,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "n": 9,
+        "pass_rate": 0.6667
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "n": 3,
+        "pass_rate": 0.3333
+      },
+      "unsupported_gap": {
+        "n": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.6842,
+    "refusal_accuracy": 1.0,
+    "fact_recall": 0.8529,
+    "grounded_rate": 0.9474,
+    "failures_by_category": {
+      "retrieval_miss": 1,
+      "prompt_defect": 4,
+      "hallucination": 1,
+      "wrong_refusal": 0
+    },
+    "contract_violations": 1,
+    "fallback_answers": 0,
+    "label": "iteration 2",
+    "seconds": 75.0,
+    "tokens": 33552,
+    "definition_version": 3
+  },
+  {
+    "iteration": 3,
+    "kept": true,
+    "total": 24,
+    "passed": 19,
+    "pass_rate": 0.7917,
+    "dev_pass_rate": 0.875,
+    "holdout_pass_rate": 0.625,
+    "dev_n": 16,
+    "holdout_n": 8,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "n": 9,
+        "pass_rate": 0.6667
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "n": 3,
+        "pass_rate": 0.6667
+      },
+      "unsupported_gap": {
+        "n": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.7368,
+    "refusal_accuracy": 1.0,
+    "fact_recall": 0.8824,
+    "grounded_rate": 0.9474,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 4,
+      "hallucination": 1,
+      "wrong_refusal": 0
+    },
+    "contract_violations": 0,
+    "fallback_answers": 0,
+    "label": "iteration 3",
+    "seconds": 73.9,
+    "tokens": 33731,
+    "definition_version": 3
+  }
+]

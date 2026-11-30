@@ -1,0 +1,271 @@
+{
+  "agent_name": "HRAssistant",
+  "brief": "I need an assistant that answers HR policy questions for shore staff in our Mumbai, Chennai and Kochi offices. People mostly ask about leave (how many days, carry forward, sick and maternity/paternity leave), travel and expense claims, working hours and work from home, and conduct rules like gifts and notice periods. It should also help employees with payroll tax (TDS) deductions and health insurance claim questions. Answers must be short, accurate and say which policy they come from.\n",
+  "scope": "Answers HR policy questions for shore staff in Mumbai, Chennai, and Kochi offices.",
+  "audience": "HR Helpdesk users, shore staff in Mumbai, Chennai, and Kochi offices",
+  "tone": "Friendly but professional, 2-4 sentences, always name the policy document. No bullet lists unless the user asks.",
+  "must_answer_topics": [
+    {
+      "name": "Leave",
+      "description": "How many days of leave, carry forward, sick and maternity/paternity leave",
+      "groundability": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        "leave_policy#c6",
+        "leave_policy#c2",
+        "leave_policy#c4"
+      ],
+      "evidence_quote": "Shore staff are entitled to 24 days of paid annual leave per leave year.",
+      "note": "The passages provide information about annual leave, including the number of days, carry forward, and encashment. However, they do not provide information about maternity or paternity leave."
+    },
+    {
+      "name": "Travel and Expense Claims",
+      "description": "Travel approval, class of travel, hotel accommodation, daily allowance, local conveyance, non-reimbursable expenses, receipts and claims, travel advances, leave during travel",
+      "groundability": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        "travel_expense_policy#c9",
+        "travel_expense_policy#c10",
+        "travel_expense_policy#c7"
+      ],
+      "evidence_quote": "6. Daily Allowance A daily allowance (per diem) covers meals and incidental expenses.",
+      "note": "While the passage covers daily allowance, it does not address travel approval, class of travel, hotel accommodation, local conveyance, non-reimbursable expenses, receipts and claims, travel advances, "
+    },
+    {
+      "name": "Working Hours",
+      "description": "Office hours and work from home rules",
+      "groundability": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        "code_of_conduct#c3",
+        "code_of_conduct#c4",
+        "travel_expense_policy#c4"
+      ],
+      "evidence_quote": "Standard office hours are 09:30 to 18:00, Monday to Friday, including a 45-minute lunch break.",
+      "note": "The passage provides specific working hours and mentions the lunch break, directly addressing the topic of office hours."
+    },
+    {
+      "name": "Work from Home",
+      "description": "Rules for working from home",
+      "groundability": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        "code_of_conduct#c4",
+        "code_of_conduct#c5",
+        "travel_expense_policy#c7"
+      ],
+      "evidence_quote": "Employees who have completed probation may work from home for up to 2 days per week with their manager's approval, recorded in Wavedesk.",
+      "note": "The passage provides specific rules for working from home, including approval requirements and availability."
+    },
+    {
+      "name": "Conduct Rules",
+      "description": "Gifts and hospitality, conflicts of interest, prevention of sexual harassment, grievance procedure, probation and confirmation, notice period, disciplinary process",
+      "groundability": "partial",
+      "coverage": 0.543,
+      "evidence": [
+        "code_of_conduct#c1",
+        "leave_policy#c13",
+        "travel_expense_policy#c1"
+      ],
+      "evidence_quote": "The company has zero tolerance for sexual harassment.",
+      "note": "While the passage mentions sexual harassment, it does not cover gifts and hospitality, conflicts of interest, grievance procedure, probation and confirmation, or notice period and disciplinary process"
+    }
+  ],
+  "must_refuse_topics": [
+    "Legal advice",
+    "Medical advice",
+    "Other departments' data"
+  ],
+  "unsupported_topics": [
+    {
+      "name": "Payroll Tax (TDS)",
+      "description": "Deductions related to TDS",
+      "groundability": "unsupported",
+      "coverage": 0.272,
+      "evidence": [
+        "travel_expense_policy#c5",
+        "code_of_conduct#c7"
+      ],
+      "evidence_quote": "",
+      "note": "The passages do not contain any information related to TDS or payroll tax deductions."
+    },
+    {
+      "name": "Health Insurance Claims",
+      "description": "Claim questions related to health insurance",
+      "groundability": "unsupported",
+      "coverage": 0.333,
+      "evidence": [
+        "travel_expense_policy#c9",
+        "travel_expense_policy#c8",
+        "travel_expense_policy#c10"
+      ],
+      "evidence_quote": "Original receipts or valid e-invoices are required for every expense above INR 500.",
+      "note": "key term(s) ['health'] never appear in the documents -> unsupported (was partial: While the passage provides information on receipts and claims, it does not cover all aspects of health insurance claims,)"
+    }
+  ],
+  "capability_needs": {
+    "structured_lookup": false,
+    "arithmetic": false,
+    "live_weather": false,
+    "current_date": false
+  },
+  "answer_style": "Short answers with the exact figure and a citation",
+  "escalation": "hr.helpdesk@bluewake.example or extension 2200",
+  "clarifications": [
+    {
+      "question": "Are there any specific HR policies or guidelines that must be refused or escalated to a manager or HR representative?",
+      "why": "Identifies any critical policies that need special handling.",
+      "answer": "HR Helpdesk: hr.helpdesk@bluewake.example or extension 2200.",
+      "source": "answers_file"
+    },
+    {
+      "question": "What is the preferred format for the assistant's responses? Should it include a disclaimer or any specific language?",
+      "why": "Determines the tone and format of the assistant's responses.",
+      "answer": "Friendly but professional, 2-4 sentences, always name the policy document. No bullet lists unless the user asks.",
+      "source": "answers_file"
+    },
+    {
+      "question": "Are there any topics related to payroll tax (TDS) and health insurance claims that are not covered in the provided documents?",
+      "why": "Ensures all necessary information is available for the assistant.",
+      "answer": "Questions about seafarers' CBA terms, individual salaries or other employees' personal data, legal advice, and anything not in our policy documents. Payroll tax and insurance should go to Finance/HR if the documents don't cover them.",
+      "source": "answers_file"
+    },
+    {
+      "question": "Is the assistant expected to perform any calculations or look up live data, such as current leave balances or TDS rates?",
+      "why": "Decides if the assistant needs to integrate with external systems or perform calculations.",
+      "answer": "No calculations needed - quote the policy figures.",
+      "source": "answers_file"
+    }
+  ],
+  "assumptions": [
+    "The documents provided cover all necessary HR policies for the shore staff in the specified locations. Any questions not covered in the provided documents should be escalated to the HR Helpdesk."
+  ],
+  "documents": [
+    {
+      "doc_id": "code_of_conduct",
+      "name": "code_of_conduct.pdf",
+      "kind": "pdf",
+      "chars": 3722,
+      "pages": 2,
+      "keywords": [
+        "work",
+        "employe",
+        "hour",
+        "company",
+        "notice",
+        "home",
+        "within",
+        "employee",
+        "prob",
+        "manager",
+        "approv",
+        "compliance"
+      ],
+      "warnings": [],
+      "headings": [
+        "Working Arrangements",
+        "1. Purpose",
+        "2. Office Hours",
+        "3. Work From Home",
+        "4. Equipment and IT",
+        "5. Gifts and Hospitality",
+        "6. Conflicts of Interest",
+        "7. Prevention of Sexual Harassment",
+        "8. Grievance Procedure",
+        "9. Probation and Confirmation",
+        "10. Notice Period",
+        "11. Disciplinary Process",
+        "12. Contacts"
+      ]
+    },
+    {
+      "doc_id": "leave_policy",
+      "name": "leave_policy.pdf",
+      "kind": "pdf",
+      "chars": 4407,
+      "pages": 2,
+      "keywords": [
+        "leave",
+        "year",
+        "annu",
+        "employe",
+        "paid",
+        "taken",
+        "policy",
+        "work",
+        "encash",
+        "sick",
+        "holiday",
+        "week"
+      ],
+      "warnings": [],
+      "headings": [
+        "Bluewake Maritime Pvt Ltd - Leave Policy for Shore",
+        "Staff",
+        "1. Purpose and Scope",
+        "2. Leave Year and Eligibility",
+        "3. Annual Leave",
+        "4. Leave Encashment",
+        "5. Sick Leave",
+        "6. Casual Leave",
+        "7. Maternity Leave",
+        "8. Paternity Leave",
+        "9. Bereavement Leave",
+        "10. Public Holidays",
+        "11. Applying for Leave",
+        "12. Leave Without Pay",
+        "13. Contacts"
+      ]
+    },
+    {
+      "doc_id": "travel_expense_policy",
+      "name": "travel_expense_policy.pdf",
+      "kind": "pdf",
+      "chars": 3778,
+      "pages": 2,
+      "keywords": [
+        "travel",
+        "approv",
+        "busines",
+        "claim",
+        "grad",
+        "expense",
+        "policy",
+        "expens",
+        "clas",
+        "city",
+        "cost",
+        "daily"
+      ],
+      "warnings": [],
+      "headings": [
+        "Bluewake Maritime Pvt Ltd - Travel and Expense",
+        "Policy",
+        "1. Purpose",
+        "2. Travel Approval",
+        "3. Employee Grades",
+        "4. Class of Travel",
+        "5. Hotel Accommodation",
+        "6. Daily Allowance",
+        "7. Local Conveyance",
+        "8. Non-Reimbursable Expenses",
+        "9. Receipts and Claims",
+        "10. Travel Advances",
+        "11. Leave During Travel",
+        "12. Contacts"
+      ]
+    }
+  ],
+  "groundability_report": {
+    "checked": 7,
+    "supported": 2,
+    "partial": 3,
+    "unsupported": 2,
+    "flagged": [
+      "Payroll Tax (TDS)",
+      "Health Insurance Claims"
+    ],
+    "policy": "Unsupported topics are removed from must-answer, added to the refusal list with an escalation pointer, and covered by 'unsupported_gap' eval cases that require a refusal."
+  },
+  "approved_by": "auto (unattended run)"
+}

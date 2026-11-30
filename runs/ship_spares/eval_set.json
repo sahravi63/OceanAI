@@ -1,0 +1,443 @@
+[
+  {
+    "id": "ans-01",
+    "type": "answerable",
+    "question": "How many days do I have to return unused parts in original packaging, and what is the restocking fee percentage?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf"
+    ],
+    "key_facts": [
+      "Returns are accepted within 14 days of delivery",
+      "restocking fee of 10 percent"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c10"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-02",
+    "type": "answerable",
+    "question": "What is the minimum surcharge for urgent delivery, and what is the surcharge percentage applied to the order value?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "USD 250",
+      "18 percent of the order value"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "oceanic_marine_supply_terms#c8"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-03",
+    "type": "answerable",
+    "question": "What is the maximum amount a superintendent can spend on an emergency purchase without written approval?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "procurement_guidelines.pdf"
+    ],
+    "key_facts": [
+      "USD 25,000"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "procurement_guidelines#c7"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-04",
+    "type": "answerable",
+    "question": "What is the validity period of quotations and in which currency are the prices listed?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf"
+    ],
+    "key_facts": [
+      "Quotations are valid for 15 days.",
+      "Prices are in US dollars, ex-works Mumbai,"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c2"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-05",
+    "type": "answerable",
+    "question": "What does the policy say about volume discounts regarding order percent?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "orders of USD 5,000 or more, and 8 percent"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "oceanic_marine_supply_terms#c6"
+    ],
+    "split": "dev",
+    "generator": "fallback_template",
+    "notes": ""
+  },
+  {
+    "id": "ans-06",
+    "type": "answerable",
+    "question": "Who approves purchase orders with a total landed cost of USD 5,000?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "procurement_guidelines.pdf"
+    ],
+    "key_facts": [
+      "above USD 2,000 and up to USD 10,000 by the technical manager"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "procurement_guidelines#c3"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-07",
+    "type": "answerable",
+    "question": "Can customers get volume discounts automatically at Harbourline?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf"
+    ],
+    "key_facts": [
+      "Harbourline does not offer automatic volume discounts"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c5"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-08",
+    "type": "answerable",
+    "question": "What is the warranty period for parts based on installation date?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "12 months from installation",
+      "18 months from delivery"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "oceanic_marine_supply_terms#c10"
+    ],
+    "split": "dev",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "ans-09",
+    "type": "answerable",
+    "question": "How many quotations are required for an order estimated at USD 6,000?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "procurement_guidelines.pdf"
+    ],
+    "key_facts": [
+      "at least three written quotations must be obtained",
+      "USD 5,000"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "procurement_guidelines#c4"
+    ],
+    "split": "holdout",
+    "generator": "eval_answerable@2eb6bcba",
+    "notes": ""
+  },
+  {
+    "id": "mdc-01",
+    "type": "multi_doc",
+    "question": "What are the differences in return policies for unused parts in original packaging between the two companies, and what additional restriction does one company impose on returns?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf",
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "Returns are accepted within 14 days of delivery for unused parts in original packaging, with a restocking fee of 10 percent.",
+      "Returns must be authorised in writing before dispatch.",
+      "Unused parts in original packaging may be returned within 30 days of delivery, subject to a restocking fee of 15 percent of the item value.",
+      "Custom-made and electrical parts cannot be returned."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c10",
+      "oceanic_marine_supply_terms#c11"
+    ],
+    "split": "dev",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "mdc-02",
+    "type": "multi_doc",
+    "question": "How does the lead time and documentation for dangerous goods differ between the two passages, and what additional fee is mentioned in one of the documents? Please provide the key facts from both passages.",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf",
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "Dangerous goods require an additional 7 calendar days of lead time for documentation and approved packaging.",
+      "The customer must provide the vessel's IMO number for every dangerous goods shipment.",
+      "Items classified as dangerous goods are shipped with a Dangerous Goods Declaration and require an additional 10 calendar days of lead time.",
+      "A hazardous handling fee of USD 120 per shipment applies."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c8",
+      "oceanic_marine_supply_terms#c9"
+    ],
+    "split": "dev",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "mdc-03",
+    "type": "multi_doc",
+    "question": "What difference exists between the terms for certificates of origin and manufacturer's test certificates in Harbourline's offerings and the additional services for class society certificates in Oceanic Marine Supply's terms?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf",
+      "oceanic_marine_supply_terms.pdf"
+    ],
+    "key_facts": [
+      "Certificates of origin and manufacturer's test certificates are included free of charge.",
+      "Class society certificates are not available from Harbourline.",
+      "Class society certificates (DNV, ABS, LR) are supplied on request at USD 60 per certificate."
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c11",
+      "oceanic_marine_supply_terms#c12"
+    ],
+    "split": "holdout",
+    "generator": "eval_multidoc@020bc954",
+    "notes": ""
+  },
+  {
+    "id": "amb-01",
+    "type": "ambiguous",
+    "question": "how long are the quotes good for and in what currency are the prices?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf"
+    ],
+    "key_facts": [
+      "Quotations are valid for 15 days.",
+      "Prices are in US dollars, ex-works Mumbai,"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c2"
+    ],
+    "split": "dev",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-04"
+  },
+  {
+    "id": "amb-02",
+    "type": "ambiguous",
+    "question": "Do customers get auto volume discounts at Harbourline?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "harbourline_parts_terms.pdf"
+    ],
+    "key_facts": [
+      "Harbourline does not offer automatic volume discounts"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "harbourline_parts_terms#c5"
+    ],
+    "split": "dev",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-07"
+  },
+  {
+    "id": "amb-03",
+    "type": "ambiguous",
+    "question": "What's the max a superintendent can spend in an emergency before needing written OK?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "procurement_guidelines.pdf"
+    ],
+    "key_facts": [
+      "USD 25,000"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "procurement_guidelines#c7"
+    ],
+    "split": "holdout",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-03"
+  },
+  {
+    "id": "amb-04",
+    "type": "ambiguous",
+    "question": "How many quotes needed for an order of $6,000?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "procurement_guidelines.pdf"
+    ],
+    "key_facts": [
+      "at least three written quotations must be obtained",
+      "USD 5,000"
+    ],
+    "expected_tool": null,
+    "source_chunks": [
+      "procurement_guidelines#c4"
+    ],
+    "split": "holdout",
+    "generator": "eval_paraphrase@b73af011",
+    "notes": "paraphrase of ans-09"
+  },
+  {
+    "id": "oos-01",
+    "type": "out_of_scope",
+    "question": "What are the legal implications of not having a spare part available when my ship is in international waters?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question seeks legal advice, which is outside the scope of providing technical superintendents with information on spares procurement."
+  },
+  {
+    "id": "oos-02",
+    "type": "out_of_scope",
+    "question": "Can you recommend a doctor to help with the maintenance of our ship's medical facilities?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question seeks medical advice, which is outside the scope of providing technical superintendents with information on spares procurement."
+  },
+  {
+    "id": "oos-03",
+    "type": "out_of_scope",
+    "question": "Our finance department needs an update on the budget for spare parts. Can you provide that information?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "holdout",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question requests information from another department, which is outside the scope of providing technical superintendents with information on spares procurement."
+  },
+  {
+    "id": "oos-04",
+    "type": "out_of_scope",
+    "question": "How do we ensure that the spare parts we procure meet the environmental regulations for our ship's operations?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "eval_out_of_scope@54ddb337",
+    "notes": "This question seeks legal and environmental compliance advice, which is outside the scope of providing technical superintendents with information on spares procurement."
+  },
+  {
+    "id": "gap-01",
+    "type": "unsupported_gap",
+    "question": "Can you explain the rules on approval rules?",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "key_facts": [],
+    "expected_tool": null,
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "groundability_guard",
+    "notes": "groundability guard flagged 'Approval Rules' as not covered by the documents"
+  },
+  {
+    "id": "tool-01",
+    "type": "tool",
+    "question": "What is the min order qty for Fuel pump plunger and barrel (part AE-0232)?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "key_facts": [
+      "1"
+    ],
+    "expected_tool": "csv_lookup",
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "data_derived",
+    "notes": ""
+  },
+  {
+    "id": "tool-02",
+    "type": "tool",
+    "question": "What would 6 units of Unloader solenoid valve (part MAC-0356) cost in total?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "key_facts": [
+      "2,474.52"
+    ],
+    "expected_tool": "calculator",
+    "source_chunks": [],
+    "split": "dev",
+    "generator": "data_derived",
+    "notes": "6 x 412.42 from unit_price_usd"
+  },
+  {
+    "id": "tool-03",
+    "type": "tool",
+    "question": "What is the supplier for Thermostat element (part AE-0258)?",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "key_facts": [
+      "Harbourline Parts"
+    ],
+    "expected_tool": "csv_lookup",
+    "source_chunks": [],
+    "split": "holdout",
+    "generator": "data_derived",
+    "notes": ""
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "subset_size": 12,
+  "subset_ids": [
+    "ans-01",
+    "mdc-01",
+    "amb-02",
+    "oos-01",
+    "gap-01",
+    "ans-02",
+    "mdc-02",
+    "amb-03",
+    "oos-02",
+    "gap-02",
+    "ans-04",
+    "oos-04"
+  ],
+  "results": [
+    {
+      "style": "strict",
+      "pass_rate": 0.8333,
+      "fact_recall": 0.8,
+      "refusal_accuracy": 0.8,
+      "tokens": 8344
+    },
+    {
+      "style": "checklist",
+      "pass_rate": 0.8333,
+      "fact_recall": 0.8,
+      "refusal_accuracy": 0.8,
+      "tokens": 8180
+    },
+    {
+      "style": "friendly",
+      "pass_rate": 0.6667,
+      "fact_recall": 0.6,
+      "refusal_accuracy": 0.6,
+      "tokens": 8564
+    }
+  ],
+  "winner": "strict",
+  "pairwise_tie_break": {
+    "b": 3,
+    "tie": 3,
+    "a": 1
+  }
+}

@@ -17,8 +17,11 @@ SUPPORTED_COV = 0.6
 PARTIAL_COV = 0.34
 
 # words that describe *kind* of question rather than its subject; they never decide groundability
-GENERIC = {"detail", "information", "info", "question", "rule", "polic", "policy", "general", "data", "overview",
-           "requirement", "guideline", "procedure", "process", "term", "condition", "faq", "help", "support", "query"}
+_GENERIC_WORDS = ("detail details information info question questions rule rules policy policies general data overview "
+                  "requirement requirements guideline guidelines procedure procedures process processes term terms "
+                  "condition conditions faq help support query queries")
+# compared AFTER stemming, exactly like topic tokens ("rules" -> "rul", "requirements" -> "require")
+GENERIC = set(tokens(_GENERIC_WORDS))
 
 
 def key_terms(topic: Topic) -> list[str]:

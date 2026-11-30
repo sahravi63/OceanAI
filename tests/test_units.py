@@ -54,3 +54,6 @@ def test_groundability_key_terms_and_table_schema():
     idx = BM25Index(chunk_documents(sp, 800, 100) + schema_chunks(sp))
     # catalogue rows ARE part details: must not be flagged as a gap
     assert check_topic(stub, idx, Topic(name="Part Details")).groundability != "unsupported"
+    # second real run: "Approval Rules" was flagged because "rules" stems to "rul" (generic list wasn't stemmed)
+    assert check_topic(stub, idx, Topic(name="Approval Rules")).groundability != "unsupported"
+    assert check_topic(stub, idx, Topic(name="Quotation Requirements")).groundability != "unsupported"

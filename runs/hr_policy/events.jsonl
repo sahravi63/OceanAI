@@ -1,0 +1,24 @@
+{"t": 1795936981.84, "stage": "setup", "msg": "generator ollama:qwen2.5:7b responded; judge ollama:llama3.1:8b"}
+{"t": 1795936982.46, "stage": "setup", "msg": "3 documents: code_of_conduct.pdf, leave_policy.pdf, travel_expense_policy.pdf"}
+{"t": 1795936990.68, "stage": "intake", "msg": "4 clarifying question(s)"}
+{"t": 1795937003.59, "stage": "intake", "msg": "requirements: 7 must-answer topics, 3 must-refuse"}
+{"t": 1795937006.53, "stage": "groundability", "msg": "partial     cov=1.00  Leave"}
+{"t": 1795937009.64, "stage": "groundability", "msg": "partial     cov=1.00  Travel and Expense Claims"}
+{"t": 1795937012.55, "stage": "groundability", "msg": "supported   cov=1.00  Working Hours"}
+{"t": 1795937015.19, "stage": "groundability", "msg": "supported   cov=1.00  Work from Home"}
+{"t": 1795937017.8, "stage": "groundability", "msg": "partial     cov=0.54  Conduct Rules"}
+{"t": 1795937020.43, "stage": "groundability", "msg": "unsupported cov=0.27  Payroll Tax (TDS)"}
+{"t": 1795937023.42, "stage": "groundability", "msg": "unsupported cov=0.33  Health Insurance Claims"}
+{"t": 1795937023.42, "stage": "groundability", "msg": "\u26a0 FLAGGED 2 topic(s) the documents cannot support: Payroll Tax (TDS), Health Insurance Claims"}
+{"t": 1795937028.28, "stage": "generator", "msg": "tools attached: none; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
+{"t": 1795937045.18, "stage": "generator", "msg": "3 candidate definition(s): ['strict', 'friendly', 'checklist']; chunk=500 top_k=4"}
+{"t": 1795937100.68, "stage": "evalgen", "msg": "24 cases: answerable=11, multi_doc=3, ambiguous=4, out_of_scope=4, unsupported_gap=2, tool=0 | discarded: {'rejected_multidoc': 2, 'fact_rejected_not_in_source': 2, 'rejected_paraphrase': 1}"}
+{"t": 1795937155.52, "stage": "judge", "msg": "calibration agreement 1.0 {'gold_should_pass': '6/6', 'corrupted_figures_should_fail': '6/6', 'verbose_empty_should_fail': '6/6'}"}
+{"t": 1795937182.53, "stage": "eval", "msg": "tournament[strict]: pass 10/12 (83%) | dev 83% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 0, 'hallucination': 0, 'wrong_refusal': 2}"}
+{"t": 1795937217.13, "stage": "eval", "msg": "tournament[friendly]: pass 8/12 (67%) | dev 67% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 0, 'hallucination': 0, 'wrong_refusal': 4}"}
+{"t": 1795937245.54, "stage": "eval", "msg": "tournament[checklist]: pass 10/12 (83%) | dev 83% holdout 0% | failures {'retrieval_miss': 0, 'prompt_defect': 0, 'hallucination': 0, 'wrong_refusal': 2}"}
+{"t": 1795937263.55, "stage": "tournament", "msg": "winner: strict | strict=83%, checklist=83%, friendly=67%"}
+{"t": 1795937317.87, "stage": "eval", "msg": "iteration 0 (baseline): pass 19/24 (79%) | dev 88% holdout 57% | failures {'retrieval_miss': 0, 'prompt_defect': 1, 'hallucination': 1, 'wrong_refusal': 3}"}
+{"t": 1795937376.39, "stage": "eval", "msg": "iteration 1: pass 20/24 (83%) | dev 88% holdout 71% | failures {'retrieval_miss': 0, 'prompt_defect': 1, 'hallucination': 1, 'wrong_refusal': 2}"}
+{"t": 1795937376.39, "stage": "optimizer", "msg": "iteration 1: kept (+0% dev); newly broken: none"}
+{"t": 1795937376.4, "stage": "done", "msg": "HRAssistant: 83% overall, holdout 71% -> runs/hr_policy/report.md (533.2s, 85915 tokens)"}

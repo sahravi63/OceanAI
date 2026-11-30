@@ -1,0 +1,13 @@
+{
+  "checks": 18,
+  "agreement": 1.0,
+  "by_probe": {
+    "gold_should_pass": "6/6",
+    "corrupted_figures_should_fail": "6/6",
+    "verbose_empty_should_fail": "6/6"
+  },
+  "pairwise_position_probe": {
+    "gold_vs_vague_both_orders": "a"
+  },
+  "judge_model": "ollama:llama3.1:8b"
+}

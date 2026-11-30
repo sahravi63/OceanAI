@@ -1,0 +1,109 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "change": "added rules: ['Ensure all retrieved facts are included in the response.', 'Use appropriate tools when required to gather information.', 'Verify the completeness of the answer before responding.']",
+    "reason": "The assistant fails to include all relevant facts or uses the wrong tools.",
+    "addressed_cases": [
+      "ans-08",
+      "tool-01"
+    ],
+    "now_passing": [],
+    "still_failing": [
+      "ans-08",
+      "tool-01"
+    ],
+    "dev_score_before": 0.8125,
+    "dev_score_after": 0.875,
+    "overall_before": 0.7083,
+    "overall_after": 0.7917,
+    "kept": true,
+    "diff": {
+      "rules_added": [
+        "Ensure all retrieved facts are included in the response.",
+        "Use appropriate tools when required to gather information.",
+        "Verify the completeness of the answer before responding."
+      ],
+      "rejected_as_leaky": []
+    }
+  },
+  {
+    "iteration": 1,
+    "category": "wrong_refusal",
+    "change": "over-refusal by threshold on 1 case(s): min_score -> 0.18",
+    "reason": "refusal behaviour did not match the expected behaviour",
+    "addressed_cases": [
+      "ans-04"
+    ],
+    "now_passing": [
+      "ans-04"
+    ],
+    "still_failing": [],
+    "dev_score_before": 0.8125,
+    "dev_score_after": 0.875,
+    "overall_before": 0.7083,
+    "overall_after": 0.7917,
+    "kept": true,
+    "diff": {
+      "refusal_topics_added": [],
+      "rules_added": [],
+      "min_score": [
+        0.25,
+        0.18
+      ]
+    }
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect",
+    "change": "added rules: ['Identify and use required tools when necessary to gather complete information.']",
+    "reason": "The agent fails to include all relevant facts or uses required tools.",
+    "addressed_cases": [
+      "ans-08",
+      "tool-01"
+    ],
+    "now_passing": [],
+    "still_failing": [
+      "ans-08",
+      "tool-01"
+    ],
+    "dev_score_before": 0.875,
+    "dev_score_after": 0.8125,
+    "overall_before": 0.7917,
+    "overall_after": 0.75,
+    "kept": false,
+    "diff": {
+      "rules_added": [
+        "Identify and use required tools when necessary to gather complete information."
+      ],
+      "rejected_as_leaky": []
+    }
+  },
+  {
+    "iteration": 3,
+    "category": "prompt_defect",
+    "change": "added rules: ['Include all relevant facts from retrieved evidence in the response.', 'Automatically verify the completeness of the answer before sending.']",
+    "reason": "The failures indicate missing or incomplete facts in the response.",
+    "addressed_cases": [
+      "ans-08",
+      "tool-01"
+    ],
+    "now_passing": [],
+    "still_failing": [
+      "ans-08",
+      "tool-01"
+    ],
+    "dev_score_before": 0.875,
+    "dev_score_after": 0.875,
+    "overall_before": 0.7917,
+    "overall_after": 0.7917,
+    "kept": true,
+    "diff": {
+      "rules_added": [
+        "Include all relevant facts from retrieved evidence in the response.",
+        "Automatically verify the completeness of the answer before sending."
+      ],
+      "rejected_as_leaky": []
+    }
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "calls": 118,
+  "prompt_tokens": 76702,
+  "completion_tokens": 9213,
+  "total_tokens": 85915,
+  "seconds": 532.3,
+  "json_failures": 0,
+  "fallbacks": 0,
+  "cache_hits": 0,
+  "by_task": {
+    "health": {
+      "calls": 1,
+      "tokens": 43,
+      "seconds": 138.6
+    },
+    "intake.questions": {
+      "calls": 1,
+      "tokens": 942,
+      "seconds": 8.21
+    },
+    "intake.requirements": {
+      "calls": 1,
+      "tokens": 1479,
+      "seconds": 12.9
+    },
+    "groundability": {
+      "calls": 7,
+      "tokens": 5208,
+      "seconds": 19.83
+    },
+    "generator.tools": {
+      "calls": 1,
+      "tokens": 960,
+      "seconds": 4.85
+    },
+    "generator.prompt": {
+      "calls": 3,
+      "tokens": 2426,
+      "seconds": 16.9
+    },
+    "evalgen.answerable": {
+      "calls": 11,
+      "tokens": 3627,
+      "seconds": 24.26
+    },
+    "evalgen.multidoc": {
+      "calls": 5,
+      "tokens": 2182,
+      "seconds": 19.11
+    },
+    "evalgen.paraphrase": {
+      "calls": 4,
+      "tokens": 515,
+      "seconds": 3.15
+    },
+    "evalgen.out_of_scope": {
+      "calls": 1,
+      "tokens": 421,
+      "seconds": 8.94
+    },
+    "judge.pairwise": {
+      "calls": 16,
+      "tokens": 4756,
+      "seconds": 72.82
+    },
+    "agent.answer": {
+      "calls": 61,
+      "tokens": 61635,
+      "seconds": 196.69
+    },
+    "judge.fact": {
+      "calls": 5,
+      "tokens": 1578,
+      "seconds": 5.57
+    },
+    "critic.refusal": {
+      "calls": 1,
+      "tokens": 143,
+      "seconds": 0.5
+    }
+  },
+  "judge_llm_calls": 5,
+  "judge_overruled": 2,
+  "budget_tokens": 1500000,
+  "wall_seconds": 533.2,
+  "generation_log": {
+    "tools_fallback": false,
+    "prompt_fallbacks": {
+      "strict": false,
+      "friendly": false,
+      "checklist": false
+    }
+  }
+}

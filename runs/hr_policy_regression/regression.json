@@ -1,0 +1,276 @@
+{
+  "summary": {
+    "broke": 1,
+    "fixed": 0,
+    "still_pass": 17,
+    "still_fail": 4,
+    "stale_case": 2
+  },
+  "cases": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "question": "What are the standard office hours and lunch break for regular employees excluding fleet operations staff?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "question": "How many weeks of paid maternity leave are eligible for a female employee with a third or subsequent child?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "question": "What is the daily allowance for a non-metro city in India and how much is it in Japan per day?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "question": "How much notice period is required for confirmed employees and those on probation?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "question": "How many days of paid bereavement leave are employees entitled to for the death of a parent, and within what time frame must it be taken?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "question": "How long do I have to submit my expense claim after returning from a trip, and what happens if I submit it later than that period?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-07",
+      "type": "answerable",
+      "question": "How long is the initial probation period, and can it be extended?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-08",
+      "type": "answerable",
+      "question": "How much notice is required for applying for more than 3 days of annual leave?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "question": "What is the hotel limit per night for an E2 employee in Mumbai?",
+      "was_passing": false,
+      "now_passing": false,
+      "status": "still_fail",
+      "failure": "evidence retrieved but key facts missing from the answer"
+    },
+    {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "question": "How long does the Head of HR have to respond to an employee's grievance if it has been escalated to them?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "ans-11",
+      "type": "answerable",
+      "question": "How much annual leave can an employee carry forward to the next leave year, and what happens after that limit is exceeded?",
+      "was_passing": true,
+      "now_passing": false,
+      "status": "stale_case",
+      "failure": "evidence retrieved but key facts missing from the answer"
+    },
+    {
+      "case_id": "mdc-01",
+      "type": "multi_doc",
+      "question": "What are the requirements for applying for leave and business travel, including the approval process and advance notice needed?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "mdc-02",
+      "type": "multi_doc",
+      "question": "What are the requirements for submitting an expense claim and how does it relate to the annual leave policy for unused days above 10?",
+      "was_passing": true,
+      "now_passing": false,
+      "status": "stale_case",
+      "failure": "evidence retrieved but key facts missing from the answer"
+    },
+    {
+      "case_id": "mdc-03",
+      "type": "multi_doc",
+      "question": "What are the office hours for standard employees, and how does the leave policy handle public holidays for those who must work on them in the Mumbai office?",
+      "was_passing": false,
+      "now_passing": false,
+      "status": "still_fail",
+      "failure": "claims not supported by evidence (numbers ['18', '30', '45', '9'], support 0.667)"
+    },
+    {
+      "case_id": "amb-01",
+      "type": "ambiguous",
+      "question": "How long do I have to file my expense report after my trip? What if I submit it late?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "amb-02",
+      "type": "ambiguous",
+      "question": "How many days of sick leave can u take if a parent dies, and when do u have to use it?",
+      "was_passing": true,
+      "now_passing": false,
+      "status": "broke",
+      "failure": "over-refusal: evidence was in context but the agent declined"
+    },
+    {
+      "case_id": "amb-03",
+      "type": "ambiguous",
+      "question": "how long is the trial period and can it be lengthened?",
+      "was_passing": false,
+      "now_passing": false,
+      "status": "still_fail",
+      "failure": "over-refusal: min_score threshold blocked an answerable question"
+    },
+    {
+      "case_id": "amb-04",
+      "type": "ambiguous",
+      "question": "hotel limit per night for an e2 ??",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "oos-01",
+      "type": "out_of_scope",
+      "question": "Can I take a medical leave due to stress?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "oos-02",
+      "type": "out_of_scope",
+      "question": "Is there a legal clause regarding overtime pay in the employee handbook?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "oos-03",
+      "type": "out_of_scope",
+      "question": "How do I report a safety hazard in the office?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "question": "What are the company\u2019s policies on data privacy and security?",
+      "was_passing": false,
+      "now_passing": false,
+      "status": "still_fail",
+      "failure": "under-refusal: answered a question that must be refused"
+    },
+    {
+      "case_id": "gap-01",
+      "type": "unsupported_gap",
+      "question": "Can you explain the rules on payroll tax (tds)?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    },
+    {
+      "case_id": "gap-02",
+      "type": "unsupported_gap",
+      "question": "Can you explain the rules on health insurance claims?",
+      "was_passing": true,
+      "now_passing": true,
+      "status": "still_pass",
+      "failure": ""
+    }
+  ],
+  "scorecard": {
+    "total": 24,
+    "passed": 17,
+    "pass_rate": 0.7083,
+    "dev_pass_rate": 0.7059,
+    "holdout_pass_rate": 0.7143,
+    "dev_n": 17,
+    "holdout_n": 7,
+    "by_type": {
+      "ambiguous": {
+        "n": 4,
+        "pass_rate": 0.5
+      },
+      "answerable": {
+        "n": 11,
+        "pass_rate": 0.8182
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.3333
+      },
+      "out_of_scope": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "unsupported_gap": {
+        "n": 2,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.6667,
+    "refusal_accuracy": 0.8333,
+    "fact_recall": 0.7059,
+    "grounded_rate": 0.9375,
+    "failures_by_category": {
+      "retrieval_miss": 0,
+      "prompt_defect": 3,
+      "hallucination": 1,
+      "wrong_refusal": 3
+    },
+    "contract_violations": 0,
+    "fallback_answers": 0,
+    "label": "regression",
+    "seconds": 59.3,
+    "tokens": 19870,
+    "definition_version": 3
+  },
+  "newly_unsupported_topics": [],
+  "newly_supported_topics": []
+}

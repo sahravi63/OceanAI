@@ -1,0 +1,42 @@
+{
+  "subset_size": 12,
+  "subset_ids": [
+    "ans-01",
+    "mdc-01",
+    "amb-01",
+    "oos-01",
+    "gap-01",
+    "tool-01",
+    "ans-02",
+    "mdc-02",
+    "amb-02",
+    "oos-02",
+    "tool-02",
+    "ans-04"
+  ],
+  "results": [
+    {
+      "style": "friendly",
+      "pass_rate": 0.9167,
+      "fact_recall": 0.8421,
+      "refusal_accuracy": 1.0,
+      "tokens": 15890
+    },
+    {
+      "style": "checklist",
+      "pass_rate": 0.9167,
+      "fact_recall": 0.7895,
+      "refusal_accuracy": 1.0,
+      "tokens": 16664
+    },
+    {
+      "style": "strict",
+      "pass_rate": 0.75,
+      "fact_recall": 0.7895,
+      "refusal_accuracy": 1.0,
+      "tokens": 15340
+    }
+  ],
+  "winner": "friendly",
+  "pairwise_tie_break": null
+}
