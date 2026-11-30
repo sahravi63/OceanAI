@@ -118,10 +118,12 @@ Useful `build` flags: `--styles strict,friendly` (tournament candidates), `--max
 
 ## Demo runs
 
+Real runs on a Kaggle T4: generator `qwen2.5:7b`, judge `llama3.1:8b` (Ollama). Full artifacts in `runs/`. Regression run on the changed leave policy: 1 broke, 2 stale cases detected.
+
 | Demo | Documents | What it tests | Result |
 |---|---|---|---|
-| `hr_policy` | 3 policy PDFs (leave, travel & expense, conduct) | Brief also asks for **payroll tax (TDS)** and **health insurance**, which no document covers → the guard must flag them and the agent must refuse. No tools should be attached | see `runs/hr_policy/report.md` |
-| `ship_spares` | catalogue CSV (34 parts) + 2 supplier terms PDFs + internal procurement guidelines PDF | Needs `csv_lookup` + `calculator` but **not** `weather`/`current_date`; numbers differ across suppliers; tool cases are computed from the CSV | see `runs/ship_spares/report.md` |
+| `hr_policy` | 3 policy PDFs (leave, travel & expense, conduct) | Brief also asks for **payroll tax (TDS)** and **health insurance**, which no document covers → the guard must flag them and the agent must refuse. No tools should be attached | **83% overall (20/24), 71% holdout**; TDS + Health Insurance flagged and refused; no tools attached; judge calibration 18/18; factory 83% vs hand-written 71% |
+| `ship_spares` | catalogue CSV (34 parts) + 2 supplier terms PDFs + internal procurement guidelines PDF | Needs `csv_lookup` + `calculator` but **not** `weather`/`current_date`; numbers differ across suppliers; tool cases are computed from the CSV | **79% overall (19/24), 62% holdout**; only `csv_lookup` + `calculator` attached; iteration 2 auto-reverted by the regression guard; 'Approval Rules' false flag explained below |
 
 All demo documents are synthetic (fictional companies). The synthesis prompts are in `data_synthesis/synthesis_prompts.md`.
 Regenerate them with `python data_synthesis/render_pdfs.py`. `docs_v2` is a changed edition of the leave policy, used by regression mode.
